@@ -31,6 +31,7 @@ def main():
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(ENTRY)
         os.replace(tmp_path, "/output/entry.txt")
+        os.chmod("/output/entry.txt", 0o644)
     except BaseException:
         try:
             os.unlink(tmp_path)
